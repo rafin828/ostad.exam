@@ -13,7 +13,7 @@ class _ContactListPageState extends State<ContactListPage> {
 
   List<Map<String, String>> contacts = [];
 
-  // Add Contact
+
   void addContact() {
     String name = nameController.text.trim();
     String number = numberController.text.trim();
@@ -27,7 +27,7 @@ class _ContactListPageState extends State<ContactListPage> {
     }
   }
 
-  // Delete Contact with Confirmation
+
   void deleteContact(int index) {
     showDialog(
       context: context,
@@ -36,7 +36,7 @@ class _ContactListPageState extends State<ContactListPage> {
         content: const Text("Are you sure you want to delete this contact?"),
         actions: [
           TextButton(
-            onPressed: () => Navigator.pop(context), // cancel
+            onPressed: () => Navigator.pop(context), 
             child: const Text("Cancel"),
           ),
           TextButton(
@@ -66,7 +66,7 @@ class _ContactListPageState extends State<ContactListPage> {
         padding: const EdgeInsets.all(12.0),
         child: Column(
           children: [
-            // Input Fields
+         
             TextField(
               controller: nameController,
               decoration: const InputDecoration(
@@ -85,14 +85,14 @@ class _ContactListPageState extends State<ContactListPage> {
             ),
             const SizedBox(height: 10),
 
-            // Add Button
+        
             ElevatedButton(
               onPressed: addContact,
               child: const Text("Add"),
             ),
             const SizedBox(height: 10),
 
-            // List of Contacts
+     
             Expanded(
               child: ListView.builder(
                 itemCount: contacts.length,
@@ -103,7 +103,7 @@ class _ContactListPageState extends State<ContactListPage> {
                     title: Text(contact["name"] ?? ""),
                     subtitle: Text(contact["number"] ?? ""),
                     trailing: const Icon(Icons.call, color: Colors.blue),
-                    onLongPress: () => deleteContact(index), // delete pop-up
+                    onLongPress: () => deleteContact(index), 
                   );
                 },
               ),
